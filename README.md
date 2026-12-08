@@ -1,65 +1,23 @@
-<div align="center">
+# Tanim
 
-# Hey, I'm Tanim 👋
+I'm Tanim, with a background in Computer Science Engineering. My interests include software development, web development, app development, cybersecurity, and AI.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&pause=1000&color=58A6FF&center=true&vCenter=true&width=700&lines=Computer+Science+Enthusiast+%7C+Developer+%7C+Tech+Explorer)](https://git.io/typing-svg)
+[**Visit my portfolio**](https://tanimpersonal.vercel.app/)
 
-</div>
+## Focus Areas
 
-## Introduction
+Software Development · Web Development · App Development · Cybersecurity · AI
 
-I'm Tanim, a technology enthusiast passionate about building digital experiences, exploring new technologies, and turning ideas into reality.
+**Languages:**
 
-## About Me
+![JavaScript](https://img.shields.io/badge/JavaScript-181717?style=flat&logo=javascript&logoColor=F7DF1E) ![HTML](https://img.shields.io/badge/HTML-181717?style=flat&logo=html5&logoColor=E34F26)
 
-- 💻 **Software Development & Engineering**
-- 🌐 **Web & App Development**
-- 🛡️ **Cybersecurity & Ethical Hacking**
-- 🤖 **AI & Automation**
-- 🎬 **Cinematic Content Creation**
-- 🚀 **Technology, Gaming & Innovation**
+## Projects
 
-## Skills & Interests
-
-<p>
-  <img src="https://img.shields.io/badge/Frontend-111827?style=for-the-badge&logo=html5&logoColor=E34F26" alt="Frontend" />
-  <img src="https://img.shields.io/badge/Backend-111827?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Backend" />
-  <img src="https://img.shields.io/badge/Android-111827?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Android" />
-  <img src="https://img.shields.io/badge/UI%2FUX-111827?style=for-the-badge&logo=figma&logoColor=F24E1E" alt="UI/UX" />
-  <img src="https://img.shields.io/badge/Cybersecurity-111827?style=for-the-badge&logo=kali-linux&logoColor=557C94" alt="Cybersecurity" />
-  <img src="https://img.shields.io/badge/AI%2FML-111827?style=for-the-badge&logo=tensorflow&logoColor=FF6F00" alt="AI/ML" />
-</p>
-
-## Currently Exploring
-
-- Modern Web Technologies
-- Advanced Programming
-- AI-powered Applications
-- Cybersecurity Concepts
-- Open Source Projects
+- [stremio-hindi-addon](https://github.com/Ttrigan1/stremio-hindi-addon) — Hindi stream test addon.
 
 ## GitHub Stats
 
-<div align="center">
+![Ttrigan1's GitHub stats](https://github-readme-stats.vercel.app/api?username=Ttrigan1&show_icons=true&theme=dark&hide_border=true)
 
-<img src="https://github-readme-stats.vercel.app/api?username=Ttrigan1&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" alt="Ttrigan1 GitHub Stats" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Ttrigan1&theme=tokyonight&hide_border=true" alt="Ttrigan1 GitHub Streak" />
-
-</div>
-
-## Connect With Me
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-Ttrigan1-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ttrigan1)
-[![Instagram](https://img.shields.io/badge/Instagram-tanim__islam.__-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/tanim_islam._)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-0969DA?style=for-the-badge&logo=google-chrome&logoColor=white)](https://tanimpersonal.vercel.app/)
-
-</div>
-
-<div align="center">
-
-Building, learning, experimenting, and creating something meaningful.
-
-</div>
+![Ttrigan1's contribution streak](https://streak-stats.demolab.com?user=Ttrigan1&theme=dark&hide_border=true)
