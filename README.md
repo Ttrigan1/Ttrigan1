@@ -1,5 +1,7 @@
 # Tanim
 
+![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&pause=1500&color=8B949E&center=false&vCenter=true&width=700&lines=Computer+Science+Engineering;Software+Developer;Web+%26+App+Development)
+
 I'm Tanim, with a background in Computer Science Engineering. My interests include software development, web development, app development, cybersecurity, and AI.
 
 [**Visit my portfolio**](https://tanimpersonal.vercel.app/)
