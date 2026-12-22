@@ -5,10 +5,12 @@ GraphQL API. Standard library only.
 Usage: GITHUB_TOKEN=... python3 scripts/city.py <github-user> <output.svg> [--accent "#e34d59"]
 """
 import datetime as dt
+import html
 import json
 import math
 import os
 import sys
+import urllib.parse
 import urllib.request
 
 ACCENT = "#e34d59"  # set with --accent
@@ -56,6 +58,11 @@ def fetch(login, token):
         if not page["pageInfo"]["hasNextPage"]:
             break
         after = page["pageInfo"]["endCursor"]
+    profile_url = f"https://api.github.com/users/{urllib.parse.quote(login, safe='')}"
+    profile_req = urllib.request.Request(profile_url, headers={
+        "Authorization": f"bearer {token}", "Accept": "application/vnd.github+json",
+        "User-Agent": "profile-city"})
+    profile = json.load(urllib.request.urlopen(profile_req, timeout=30))
     cc = user["contributionsCollection"]
     weeks = cc["contributionCalendar"]["weeks"]
     langs = {}
@@ -65,13 +72,12 @@ def fetch(login, token):
             size, color = langs.get(n, (0, e["node"]["color"] or "#8b949e"))
             langs[n] = (size + e["size"], color)
     days = [d for w in weeks for d in w["contributionDays"]]
-    best, run = 0, 0
-    for d in days:
-        run = run + 1 if d["contributionCount"] else 0
-        best = max(best, run)
+    current, longest = contribution_streaks(days)
     peak = max(days, key=lambda d: d["contributionCount"])
     return {
         "name": user["name"] or user["login"],
+        "followers": profile["followers"],
+        "following": profile["following"],
         "weeks": weeks,
         "total": cc["contributionCalendar"]["totalContributions"],
         "commits": cc["totalCommitContributions"],
@@ -80,11 +86,32 @@ def fetch(login, token):
         "stars": sum(r["stargazerCount"] for r in repos),
         "forks": sum(r["forkCount"] for r in repos),
         "repos": user["repositories"]["totalCount"],
-        "streak": best,
+        "current_streak": current,
+        "longest_streak": longest,
         "active": sum(1 for d in days if d["contributionCount"]),
         "peak": peak,
         "langs": sorted(langs.items(), key=lambda kv: -kv[1][0]),
     }
+
+
+def contribution_streaks(days, today=None):
+    today = today or dt.date.today()
+    longest, run = 0, 0
+    for day in days:
+        run = run + 1 if day["contributionCount"] else 0
+        longest = max(longest, run)
+    current = 0
+    i = len(days) - 1
+    if i >= 0:
+        latest_date = dt.date.fromisoformat(days[i]["date"])
+        if latest_date == today and not days[i]["contributionCount"]:
+            i -= 1
+        elif latest_date not in (today, today - dt.timedelta(days=1)):
+            i = -1
+    while i >= 0 and days[i]["contributionCount"]:
+        current += 1
+        i -= 1
+    return current, longest
 
 
 def level(cnt):
@@ -124,7 +151,9 @@ def render(d):
     cells = [(c, day["weekday"], day["contributionCount"], day["date"]) for c, w in enumerate(weeks) for day in w["contributionDays"]]
     cells.sort(key=lambda e: (e[0] + e[1], e[0]))
 
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title description">',
+         '<title id="title">Tanim’s 3D GitHub contribution city</title>'
+         '<desc id="description">One isometric building for each day in the last 12 months. Building height represents the real GitHub contribution count; hover a building to see its date and count.</desc>',
          '<defs><radialGradient id="sky" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#241114"/><stop offset=".55" stop-color="#100b0d"/><stop offset="1" stop-color="#050506"/></radialGradient>'
          '<linearGradient id="shoot" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
          f'<radialGradient id="halo"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>',
@@ -167,7 +196,7 @@ def render(d):
         for i, (shift, f0, f1, f2) in enumerate(zip((0, -12, -21), flat, full, up)):
             col = f"hsl({hue:.0f},72%,{max(lt + shift, 6)}%)"
             flash = (f'<animate attributeName="fill" values="{col};{col};hsl({hue:.0f},100%,{min(lt + 38, 92)}%);{col};{col}" keyTimes="{kt}" dur="{LOOP}s" begin="{RIPPLE_START}s" repeatCount="indefinite"/>' if i == 0 else "")
-            g.append(f'<polygon points="{f0}" fill="{col}">'
+            g.append(f'<polygon points="{f0}" fill="{col}"><title>{html.escape(date)}: {cnt} contribution{"s" if cnt != 1 else ""}</title>'
                      f'<animate attributeName="points" from="{f0}" to="{f1}" begin="{begin:.2f}s" dur=".7s" fill="freeze"/>'
                      f'<animate attributeName="points" values="{f1};{f1};{f2};{f1};{f1}" keyTimes="{kt}" dur="{LOOP}s" begin="{RIPPLE_START}s" repeatCount="indefinite"/>{flash}</polygon>')
         o.append("".join(g))
@@ -197,7 +226,7 @@ def render(d):
     # stat tiles
     tiles = [("commits", d["commits"], "12 months"), ("pull requests", d["prs"], "12 months"),
              ("stars earned", d["stars"], "all repos"), ("forks", d["forks"], "all repos"),
-             ("public repos", d["repos"], "owned"), ("best streak", d["streak"], "days in a row")]
+             ("public repos", d["repos"], "owned"), ("longest streak", d["longest_streak"], "12 months")]
     x0, y0, tw, th, gap = 870, 92, 142, 84, 12
     for i, (label, val, sub) in enumerate(tiles):
         x, y = x0 + (i % 2) * (tw + gap), y0 + (i // 2) * (th + gap)
@@ -225,15 +254,17 @@ def render(d):
                    f'<animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{max(ln - 2, .5):.1f} {circ:.1f}" begin="{b:.2f}s" dur=".6s" fill="freeze"/></circle>')
         acc += ln
         ly = cy - 62 + i * 24
+        share = size / total * 100
+        share_label = "<0.1%" if 0 < share < .1 else f"{share:.1f}%"
         o.append(appear(f'<circle cx="{x0 + 132}" cy="{ly - 4}" r="5" fill="{color}"/>'
-                        f'<text x="{x0 + 144}" y="{ly}" {FONT} font-size="13.5" fill="#e8e8ef">{nm}</text>'
-                        f'<text x="{x0 + 296}" y="{ly}" {MONO} font-size="12.5" fill="#a9adc6" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
+                        f'<text x="{x0 + 144}" y="{ly}" {FONT} font-size="13.5" fill="#e8e8ef">{html.escape(nm)}</text>'
+                        f'<text x="{x0 + 296}" y="{ly}" {MONO} font-size="12.5" fill="#a9adc6" text-anchor="end">{html.escape(share_label)}</text>', b, 4))
     o.append(f'<g transform="rotate(-90 {cx} {cy})"><g>{"".join(seg)}'
              f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" begin="3.5s" repeatCount="indefinite"/></g></g>')
     o.append(f'<text x="{cx}" y="{cy + 6}" {FONT} font-size="17" font-weight="800" fill="#fff" text-anchor="middle">{len(d["langs"])}</text>'
              f'<text x="{cx}" y="{cy + 22}" {FONT} font-size="10" fill="#a9adc6" text-anchor="middle">languages</text>')
 
-    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#6d7190">one building per day · taller = more contributions · updated {dt.date.today():%d %b %Y}</text>')
+    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#6d7190">one building per day · taller = more contributions · hover a building for its date and count</text>')
     o.append("</svg>")
     return "".join(o)
 

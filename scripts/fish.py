@@ -5,6 +5,7 @@ Real data from the GitHub GraphQL API. Standard library only.
 
 Usage: GITHUB_TOKEN=... python3 scripts/fish.py <github-user> <output.svg> [--accent "#e34d59"]
 """
+import html
 import math
 import os
 import sys
@@ -22,12 +23,12 @@ ACCENT = "#e34d59"  # set with --accent
 def palette(accent):
     """Empty-day tile + four contribution levels, mixed from the accent into the tank colour."""
     a = [int(accent[i:i + 2], 16) for i in (1, 3, 5)]
-    base = (11, 18, 48)
+    base = (24, 10, 14)
     return ["#ffffff"] + ["#" + "".join(f"{round(b + (x - b) * t):02x}" for x, b in zip(a, base)) for t in (.22, .42, .68)] + [accent]
 
 
 CELLS = palette(ACCENT)
-FOOD = "#9fe8ff"
+FOOD = "#ffb18b"
 MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
 
 
@@ -127,9 +128,11 @@ def render(weeks, total):
     W = GX * 2 + n * P - (P - S)
     H = GY + 7 * P - (P - S) + 48
     days = {}
+    dates = {}
     for c, wk in enumerate(weeks):
         for d in wk["contributionDays"]:
             days[(c, d["weekday"])] = d["contributionCount"]
+            dates[(c, d["weekday"])] = d["date"]
     empty = {k for k, v in days.items() if v == 0}
     active = len(days) - len(empty)
 
@@ -145,8 +148,8 @@ def render(weeks, total):
     back = (move + .4) / T
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Fish tank: a fish swims through the empty days of the contribution graph and eats the food in them.">',
-         '<defs><linearGradient id="tank" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#121a46"/><stop offset=".6" stop-color="#0a1230"/><stop offset="1" stop-color="#05141c"/></linearGradient>'
-         '<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe8ff" stop-opacity=".09"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></linearGradient>'
+         '<defs><linearGradient id="tank" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#291317"/><stop offset=".6" stop-color="#120b0d"/><stop offset="1" stop-color="#080708"/></linearGradient>'
+         '<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc1a8" stop-opacity=".09"/><stop offset="1" stop-color="#ffc1a8" stop-opacity="0"/></linearGradient>'
          '<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>'
          f'<clipPath id="panel"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
          f'<g clip-path="url(#panel)"><rect width="{W}" height="{H}" fill="url(#tank)"/>']
@@ -154,20 +157,20 @@ def render(weeks, total):
         o.append(f'<polygon points="{x},0 {x + 70},0 {x + 150},{H} {x + 20},{H}" fill="url(#ray)">'
                  f'<animateTransform attributeName="transform" type="translate" values="0 0;{18 - i * 9} 0;0 0" dur="{9 + i * 2}s" repeatCount="indefinite"/></polygon>')
     for i in range(9):  # bubbles rising from the floor
-        x = 40 + (i * 97) % (W - 80)
-        o.append(f'<circle cx="{x}" cy="{H + 10}" r="{1.6 + i % 3}" fill="none" stroke="#bfefff" stroke-opacity=".35">'
+        x = 40 + (i * 97) % max(W - 80, 1)
+        o.append(f'<circle cx="{x}" cy="{H + 10}" r="{1.6 + i % 3}" fill="none" stroke="#ffc1a8" stroke-opacity=".35">'
                  f'<animate attributeName="cy" values="{H + 10};-10" dur="{7 + i % 4 * 1.5}s" begin="{i * .9:.1f}s" repeatCount="indefinite"/></circle>')
 
     for (c, r), cnt in days.items():
         x, y = GX + c * P, GY + r * P
         if cnt:
-            o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="{CELLS[level(cnt)]}"/>')
+            o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="{CELLS[level(cnt)]}"><title>{html.escape(dates[(c, r)])}: {cnt} contributions · untouched</title></rect>')
         else:
-            o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="#ffffff" fill-opacity=".05"/>')
+            o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="#ffffff" fill-opacity=".05"><title>{html.escape(dates[(c, r)])}: empty contribution day · fish food</title></rect>')
     for (c, r), k in eaten.items():  # food dots in the empty days
         cx, cy = center(c, r)
         g = min(back + c / n * .06, .985)
-        o.append(f'<circle cx="{cx}" cy="{cy}" r="1.8" fill="{FOOD}">'
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="1.8" fill="{FOOD}"><title>{html.escape(dates[(c, r)])}: empty day food</title>'
                  f'<animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;{k:.4f};{k + .002:.4f};{g:.4f};{min(g + .01, .995):.4f};1" dur="{T:.2f}s" repeatCount="indefinite"/></circle>')
 
     motion = f'path="{path}" rotate="auto" keyPoints="0;1;1" keyTimes="0;{move / T:.4f};1" calcMode="linear" dur="{T:.2f}s" repeatCount="indefinite"'
@@ -177,9 +180,9 @@ def render(weeks, total):
     o.append(f'<g><g transform="scale({SCALE})">{fish_shape()}</g><animateMotion {motion}/></g>')
 
     o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
-    o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#8f9bc4" text-anchor="end">the fish only eats empty days. the commits stay.</text>')
+    o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#c59ba0" text-anchor="end">the fish eats empty days only · contributions stay untouched</text>')
     o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#8f9bc4">{active} active days · {total:,} contributions · {len(empty)} empty days of fish food</text>')
-    o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#5d6890" text-anchor="end">refilled daily</text>')
+    o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#8d646a" text-anchor="end">food replenished from GitHub data</text>')
     o.append(f'</g><rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/></svg>')
     return "".join(o)
 

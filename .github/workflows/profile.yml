@@ -1,34 +1,40 @@
-name: Update profile city and fish
+name: Refresh GitHub profile visuals
 
 on:
   schedule:
-    - cron: "30 0 * * *" # every day at 00:30 UTC
+    - cron: "30 0 * * *"
   workflow_dispatch:
   push:
-    paths: [".github/workflows/profile.yml", "scripts/**"]
+    branches: [main]
+    paths: [".github/workflows/profile.yml", "scripts/**", "README.md"]
+
+concurrency:
+  group: profile-refresh-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
 
-      - name: 3D city with stats
-        run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg --accent "#e34d59"
+      - name: Fetch GitHub data and render profile
+        run: python3 scripts/update_profile.py "$PROFILE_OWNER" profile
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
 
-      - name: Fish tank on the contribution graph
-        run: python3 scripts/fish.py ${{ github.repository_owner }} profile/fish.svg --accent "#e34d59"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Commit
+      - name: Commit generated assets only when changed
         run: |
+          git add profile/city-3d.svg profile/fish.svg profile/stats.svg profile/stats.json
+          if git diff --cached --quiet; then
+            echo "Generated profile assets are unchanged."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
-          git commit -m "Update profile city and fish" || exit 0
+          git commit -m "Refresh GitHub profile visuals"
           git push
