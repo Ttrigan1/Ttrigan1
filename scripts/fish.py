@@ -3,7 +3,7 @@ Every day with contributions stays as it is. The fish swims only through the emp
 a small food dot in each one, then the food comes back and it loops.
 Real data from the GitHub GraphQL API. Standard library only.
 
-Usage: GITHUB_TOKEN=... python3 scripts/fish.py <github-user> <output.svg> [--accent "#d7ff3c"]
+Usage: GITHUB_TOKEN=... python3 scripts/fish.py <github-user> <output.svg> [--accent "#e34d59"]
 """
 import math
 import os
@@ -16,7 +16,7 @@ P, S = 15, 12            # cell pitch, cell size
 GX, GY = 34, 62          # grid origin inside the panel
 SPEED = 68.0             # px per second: a calm swim
 SCALE = 1.25             # fish size
-ACCENT = "#d7ff3c"  # set with --accent
+ACCENT = "#e34d59"  # set with --accent
 
 
 def palette(accent):

@@ -1,23 +1,23 @@
 {
   "username": "Ttrigan1",
   "name": "Tanim",
-  "accent": "#d7ff3c",
+  "accent": "#e34d59",
   "roles": [
     "Self-taught developer",
-    "building for web & apps",
-    "exploring cybersecurity + AI"
+    "web + mobile",
+    "exploring AI + cybersecurity"
   ],
   "chips": [
     "Bangladesh",
     "Etrigan · silent but rare"
   ],
   "headlines": [
-    "Code. Create. Repeat.",
-    "Building for the web and apps.",
-    "Exploring cybersecurity and AI."
+    "Build with intent.",
+    "Understand what's underneath.",
+    "Web, mobile, AI + security."
   ],
-  "about": "I'm Tanim, a self-taught developer from Bangladesh interested in Python, Git and Linux. I build for the web and apps, and explore cybersecurity and artificial intelligence.",
-  "now": "building for the web and exploring cybersecurity + AI.",
+  "about": "I'm Tanim, a self-taught developer from Bangladesh with a strong interest in computer science and building useful software. I work across web and mobile development, and I'm expanding my practice into AI and cybersecurity.",
+  "now": "building for web and mobile, exploring AI + cybersecurity.",
   "links": [
     {
       "kind": "website",

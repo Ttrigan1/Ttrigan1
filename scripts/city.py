@@ -2,7 +2,7 @@
 with stars, forks, repos, top languages, commits, PRs and streaks. Real data from the GitHub
 GraphQL API. Standard library only.
 
-Usage: GITHUB_TOKEN=... python3 scripts/city.py <github-user> <output.svg> [--accent "#d7ff3c"]
+Usage: GITHUB_TOKEN=... python3 scripts/city.py <github-user> <output.svg> [--accent "#e34d59"]
 """
 import datetime as dt
 import json
@@ -11,7 +11,7 @@ import os
 import sys
 import urllib.request
 
-ACCENT = "#d7ff3c"  # set with --accent
+ACCENT = "#e34d59"  # set with --accent
 
 QUERY = """
 query($login: String!, $after: String) {
@@ -125,7 +125,7 @@ def render(d):
     cells.sort(key=lambda e: (e[0] + e[1], e[0]))
 
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         '<defs><radialGradient id="sky" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#1a1f48"/><stop offset=".55" stop-color="#0a0b1f"/><stop offset="1" stop-color="#03030a"/></radialGradient>'
+         '<defs><radialGradient id="sky" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#241114"/><stop offset=".55" stop-color="#100b0d"/><stop offset="1" stop-color="#050506"/></radialGradient>'
          '<linearGradient id="shoot" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
          f'<radialGradient id="halo"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>',
          f'<rect width="{W}" height="{H}" rx="18" fill="url(#sky)"/>']
@@ -151,7 +151,7 @@ def render(d):
     for c, r, cnt, date in cells:
         h = 2.0 if cnt == 0 else 7 + (HMAX - 7) * (cnt / mx) ** .6
         lift = 9 if cnt == 0 else 26
-        hue = (110 - c / max(n - 1, 1) * 260) % 360
+        hue = (350 + c / max(n - 1, 1) * 18) % 360
         lt = 16 if cnt == 0 else 40 + 6 * level(cnt)
 
         def faces(hh):
