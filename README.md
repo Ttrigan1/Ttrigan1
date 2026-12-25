@@ -74,7 +74,7 @@ Building modern web experiences and exploring innovative technologies.
 ## 📊 GitHub Analytics
 <div align="center">
   <img src="https://github-stats-extended.vercel.app/api?username=Ttrigan1&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
-  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=Ttrigan1&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+  <img src="./assets/language-stats.svg" alt="Most Used Languages: HTML 85%, JavaScript 79%, Python 98% (custom values)" />
 </div>
 
 <br/>

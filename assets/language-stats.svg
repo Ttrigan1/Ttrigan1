@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-labelledby="title desc">
+  <title id="title">Most Used Languages — custom profile showcase</title>
+  <desc id="desc">Owner-supplied values on individual 0 to 100 percent scales: HTML 85 percent, JavaScript 79 percent, and Python 98 percent.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b1012" />
+      <stop offset="0.58" stop-color="#100c0d" />
+      <stop offset="1" stop-color="#09090a" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e34d59" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#e34d59" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" />
+    </pattern>
+    <linearGradient id="html-bar" x1="0" x2="1">
+      <stop stop-color="#e34f26" />
+      <stop offset="1" stop-color="#ff9274" />
+    </linearGradient>
+    <linearGradient id="javascript-bar" x1="0" x2="1">
+      <stop stop-color="#d9ad36" />
+      <stop offset="1" stop-color="#ffe38a" />
+    </linearGradient>
+    <linearGradient id="python-bar" x1="0" x2="1">
+      <stop stop-color="#3776ab" />
+      <stop offset="1" stop-color="#79b9f1" />
+    </linearGradient>
+  </defs>
+  <rect width="960" height="330" rx="18" fill="url(#background)" />
+  <rect width="960" height="330" rx="18" fill="url(#grid)" />
+  <ellipse cx="130" cy="12" rx="310" ry="170" fill="url(#glow)" />
+  <path d="M42 35v40" stroke="#e34d59" stroke-width="3" stroke-linecap="round" />
+  <text x="58" y="46" fill="#e76670" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="2">PROFILE / LANGUAGE SHOWCASE</text>
+  <text x="58" y="77" fill="#f5f5f6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="700">Most Used Languages</text>
+  <rect x="742" y="38" width="174" height="28" rx="14" fill="#e34d59" fill-opacity="0.1" stroke="#e34d59" stroke-opacity="0.45" />
+  <circle cx="759" cy="52" r="3" fill="#e76670" />
+  <text x="772" y="56" fill="#d5a2a5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.7">OWNER-SUPPLIED VALUES</text>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <rect x="44" y="99" width="872" height="58" rx="12" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.09" />
+    <circle cx="72" cy="128" r="5" fill="#e34f26" />
+    <text x="90" y="133" fill="#f2f2f3" font-size="15" font-weight="600">HTML</text>
+    <rect x="258" y="123" width="456" height="10" rx="5" fill="#ffffff" fill-opacity="0.09" />
+    <rect x="258" y="123" width="387.6" height="10" rx="5" fill="url(#html-bar)" />
+    <text x="872" y="134" fill="#f5f5f6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="700" text-anchor="end">85%</text>
+
+    <rect x="44" y="167" width="872" height="58" rx="12" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.09" />
+    <circle cx="72" cy="196" r="5" fill="#f1e05a" />
+    <text x="90" y="201" fill="#f2f2f3" font-size="15" font-weight="600">JavaScript</text>
+    <rect x="258" y="191" width="456" height="10" rx="5" fill="#ffffff" fill-opacity="0.09" />
+    <rect x="258" y="191" width="360.24" height="10" rx="5" fill="url(#javascript-bar)" />
+    <text x="872" y="202" fill="#f5f5f6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="700" text-anchor="end">79%</text>
+
+    <rect x="44" y="235" width="872" height="58" rx="12" fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.09" />
+    <circle cx="72" cy="264" r="5" fill="#3572a5" />
+    <text x="90" y="269" fill="#f2f2f3" font-size="15" font-weight="600">Python</text>
+    <rect x="258" y="259" width="456" height="10" rx="5" fill="#ffffff" fill-opacity="0.09" />
+    <rect x="258" y="259" width="446.88" height="10" rx="5" fill="url(#python-bar)" />
+    <text x="872" y="270" fill="#f5f5f6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="19" font-weight="700" text-anchor="end">98%</text>
+  </g>
+  <text x="58" y="316" fill="#8f777b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">Each meter uses an independent 0–100% scale</text>
+  <rect x="0.75" y="0.75" width="958.5" height="328.5" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+</svg>
